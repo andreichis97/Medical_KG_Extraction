@@ -1,0 +1,73 @@
+@prefix brh: <http://example.org/brain-health#> .
+@prefix BIRNLEX: <http://uri.neuinfo.org/nif/nifstd/birnlex_> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Patient
+brh:patient_james_wilson a brh:Patient ;
+    rdfs:label "James Wilson"@en ;
+    brh:patientAge "74"^^xsd:integer ;
+    brh:hasBrainDisease BIRNLEX:2092 ;
+    brh:hasSymptom brh:symptom_memory_decline ;
+    brh:testResults brh:cogtest_montreal_cognitive_assessment ;
+    brh:testResults brh:cogtest_mini_mental_state_examination ;
+    brh:testResults brh:imaging_brain_mri .
+
+# Disease
+BIRNLEX:2092 a brh:NeurodegenerativeDisease, brh:BrainDisease ;
+    rdfs:label "Alzheimer's disease"@en .
+
+# Symptom
+brh:symptom_memory_decline a brh:Symptom ;
+    rdfs:label "memory decline"@en .
+
+# Cognitive Test — MoCA
+brh:cogtest_montreal_cognitive_assessment a brh:CognitiveTest ;
+    rdfs:label "Montreal Cognitive Assessment"@en ;
+    brh:testScore "19.0"^^xsd:decimal ;
+    brh:normalRangeMin "26.0"^^xsd:decimal ;
+    brh:normalRangeMax "30.0"^^xsd:decimal ;
+    brh:assessmentDate "2024-03-15"^^xsd:date ;
+    brh:performedBy brh:clinician_sarah_chen ;
+    brh:measuresDomain brh:domain_memory ;
+    brh:measuresDomain brh:domain_visuospatial .
+
+# Cognitive Test — MMSE
+brh:cogtest_mini_mental_state_examination a brh:CognitiveTest ;
+    rdfs:label "Mini-Mental State Examination"@en ;
+    brh:testScore "23.0"^^xsd:decimal ;
+    brh:normalRangeMin "24.0"^^xsd:decimal ;
+    brh:normalRangeMax "30.0"^^xsd:decimal .
+
+# Imaging Study
+brh:imaging_brain_mri a brh:ImagingStudy ;
+    rdfs:label "Brain MRI"@en ;
+    brh:imagingModality "3T MRI with T1, T2, and FLAIR sequences"^^xsd:string ;
+    brh:assessmentDate "2024-03-10"^^xsd:date ;
+    brh:finding "moderate bilateral hippocampal atrophy, periventricular white matter hyperintensities (Fazekas grade 2), and mild cortical atrophy in the temporal and parietal lobes"@en ;
+    brh:assessesRegion brh:Hippocampus ;
+    brh:assessesRegion brh:TemporalLobe ;
+    brh:assessesRegion brh:ParietalLobe ;
+    brh:usesEquipment brh:scanner_siemens_prisma_3t .
+
+# MRI Scanner
+brh:scanner_siemens_prisma_3t a brh:MRIScanner ;
+    rdfs:label "Siemens Prisma 3T"@en ;
+    brh:signalToNoiseRatio "4.0"^^xsd:float .
+
+# Clinician
+brh:clinician_sarah_chen a brh:Clinician ;
+    rdfs:label "Sarah Chen"@en .
+
+# Pharmacotherapy
+brh:pharma_donepezil a brh:Pharmacotherapy ;
+    rdfs:label "donepezil"@en .
+
+# Risk Level
+brh:risk_high a brh:RiskLevel ;
+    rdfs:label "High Risk"@en .
+
+# Brain Region
+brh:Hippocampus a brh:BrainRegion ;
+    rdfs:label "Hippocampus"@en .

@@ -1,0 +1,23 @@
+HISTORY:
+Mr. Robert Kim, a 55-year-old male, was brought to the emergency department following a motor vehicle accident. He sustained a traumatic brain injury (TBI) with loss of consciousness for approximately 20 minutes. GCS at scene: 12. CT head showed right frontal contusion without midline shift. He was admitted for observation and neurological monitoring.
+
+HISTORY:
+Prior to the accident, Mr. Kim had no neurological complaints and was functioning at a high professional level as an engineer.
+
+EXAMINATION:
+On day 3 post-injury: Patient is alert, oriented x3. Mild anterograde amnesia. Executive function deficits on bedside testing. Physical examination otherwise unremarkable. Assessed by Dr. Lisa Park, neurologist.
+
+COGNITIVE TESTING:
+Trail Making Test (TMT) Part B administered on day 5 post-injury: time to completion 180 seconds (normal < 90 seconds). Indicates impaired executive function and attention.
+
+IMAGING:
+Follow-up MRI brain (1.5T) on day 4 showed: right frontal contusion with surrounding edema, trace subarachnoid hemorrhage at the frontal convexity, and mild diffuse axonal injury on susceptibility-weighted imaging. No new lesions identified.
+
+ASSESSMENT:
+Moderate TBI with focal right frontal contusion. Cognitive deficits primarily affecting attention and executive function. Risk of post-concussive syndrome: MODERATE.
+
+PLAN:
+1. Cognitive rehabilitation referral.
+2. Neuropsychological testing at 3-month follow-up.
+3. Return to work assessment to be performed before resuming engineering duties.
+4. No pharmacotherapy initiated at this time.

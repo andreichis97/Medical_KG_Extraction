@@ -1,0 +1,21 @@
+HISTORY:
+Mr. David Chen, a 62-year-old male, was referred following an acute ischemic stroke (CVA) affecting the left middle cerebral artery territory, confirmed by DWI MRI on November 3, 2023. He presents with right hemiparesis and expressive aphasia. He is a non-smoker with hypertension and atrial fibrillation. Started on anticoagulation (apixaban) post-stroke.
+
+EXAMINATION:
+Dr. Rachel Greene, neurologist: right arm and leg weakness (MRC 3/5), Broca's aphasia (reduced output, intact comprehension), right facial droop. NIHSS score: 8 (moderate stroke).
+
+IMAGING:
+Follow-up MRI brain (3T) performed November 10, 2023 using Siemens Skyra 3T scanner: left temporal and parietal lobe infarction (2.4 cm x 3.1 cm), surrounding vasogenic edema resolved. White matter changes noted in periventricular regions (Fazekas 1). Left hemisphere dominant pattern.
+
+COGNITIVE TESTING:
+MMSE performed on November 15, 2023 by Dr. Rachel Greene: 18/30. Deficits in language, orientation, and attention domains. Formal neuropsychological battery deferred pending aphasia recovery.
+
+ASSESSMENT:
+Post-stroke cognitive impairment secondary to left MCA ischemic stroke. Aphasia consistent with Broca's type. Risk of post-stroke dementia: MODERATE.
+
+PLAN:
+1. Continue apixaban for secondary stroke prevention.
+2. Speech and language therapy referral for aphasia rehabilitation.
+3. Cognitive rehabilitation program enrollment.
+4. Repeat MMSE at 6-month follow-up.
+5. Carotid ultrasound and echocardiogram ordered.

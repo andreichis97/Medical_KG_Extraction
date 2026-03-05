@@ -1,0 +1,21 @@
+HISTORY:
+Mr. James Wilson, a 74-year-old male, presented to the neurology clinic with a 2-year history of progressive memory decline. His wife reports he frequently forgets appointments, misplaces objects, and occasionally gets confused about the date. He has a family history of Alzheimer's disease (maternal grandmother). Past medical history includes hypertension and type 2 diabetes, both well-controlled.
+
+EXAMINATION:
+Neurological examination by Dr. Sarah Chen revealed mild word-finding difficulty and reduced short-term recall. Gait was normal. No tremor or rigidity noted. Cranial nerves intact.
+
+COGNITIVE TESTING:
+The Montreal Cognitive Assessment (MoCA) was administered by Dr. Sarah Chen on March 15, 2024. Patient scored 19/30 (normal range 26-30). Significant deficits were noted in delayed recall and visuospatial abilities. The Mini-Mental State Examination (MMSE) was also completed; score was 23/30 (normal range 24-30).
+
+IMAGING:
+3T brain MRI was performed on March 10, 2024, using a Siemens Prisma 3T scanner (SNR 4.0) with T1, T2, and FLAIR sequences. Findings: moderate bilateral hippocampal atrophy, periventricular white matter hyperintensities (Fazekas grade 2), and mild cortical atrophy in the temporal and parietal lobes. No acute infarct or hemorrhage identified.
+
+ASSESSMENT:
+Based on clinical presentation, cognitive testing, and neuroimaging, the patient meets criteria for probable Alzheimer's disease (AD) with mild-to-moderate severity. The hippocampal atrophy pattern is consistent with AD pathology. Risk of further cognitive decline is assessed as HIGH.
+
+PLAN:
+1. Initiate donepezil 5mg daily, titrate to 10mg after 4 weeks.
+2. Refer for cognitive rehabilitation program.
+3. ApoE4 genotyping ordered as biomarker assessment.
+4. Repeat MoCA in 6 months.
+5. Patient education materials provided. Caregiver support resources discussed.

@@ -1,0 +1,403 @@
+# ============================================
+# PREFIXES
+# ============================================
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix BIRNLEX: <http://uri.neuinfo.org/nif/nifstd/birnlex_> .
+@prefix NIFRID:  <http://uri.neuinfo.org/nif/nifstd/readable/> .
+@prefix NLX:     <http://uri.neuinfo.org/nif/nifstd/nlx_> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+
+@prefix brh:     <http://example.org/brain-health#> .
+
+# ============================================
+# SCHEMA (TBox) - Application-specific extensions
+# ============================================
+
+# --- Classes ---
+brh:BrainHealthTest a owl:Class ;
+    rdfs:label "Brain Health Test"@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:CognitiveTest a owl:Class ;
+    rdfs:label "Cognitive Test"@en ;
+    rdfs:subClassOf brh:BrainHealthTest .
+
+brh:ImagingStudy a owl:Class ;
+    rdfs:label "Imaging Study"@en ;
+    rdfs:comment "Neuroimaging examination"@en ;
+    rdfs:subClassOf brh:BrainHealthTest .
+
+brh:BrainDisease a owl:Class ;
+    rdfs:label "Brain Disease"@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:BrainRegion a owl:Class ;
+    rdfs:label "Brain Region"@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:Patient a owl:Class ;
+    rdfs:label "Patient"@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:DiagnosticAssessment a owl:Class ;
+    rdfs:label "Diagnostic Assessment"@en ;
+    rdfs:comment "A structured diagnostic assessment integrating tests, imaging studies, and clinical interpretation."@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:Biomarker a owl:Class ;
+    rdfs:label "Biomarker"@en ;
+    rdfs:comment "A measurable biological indicator relevant for brain health assessment."@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:CognitiveDomain a owl:Class ;
+    rdfs:label "Cognitive Domain"@en ;
+    rdfs:comment "A domain of cognition such as memory, attention, language, or executive function."@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:ClinicalFinding a owl:Class ;
+    rdfs:label "Clinical Finding"@en ;
+    rdfs:comment "A clinically relevant observation obtained from an assessment, test, or imaging study."@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:RiskLevel a owl:Class ;
+    rdfs:label "Risk Level"@en ;
+    rdfs:comment "A categorical estimate of the patient risk status, such as low, moderate, or high risk."@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:Clinician a owl:Class ;
+    rdfs:label "Clinician"@en ;
+    rdfs:comment "Healthcare professional who performs assessments or diagnoses."@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:Neurologist a owl:Class ;
+    rdfs:label "Neurologist"@en ;
+    rdfs:subClassOf brh:Clinician ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:Symptom a owl:Class ;
+    rdfs:label "Symptom"@en ;
+    rdfs:comment "Clinical manifestation reported by patient or observed by clinician."@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:Treatment a owl:Class ;
+    rdfs:label "Treatment"@en ;
+    rdfs:comment "Therapeutic intervention for brain disease management."@en ;
+    rdfs:subClassOf rdfs:Resource .
+
+brh:Pharmacotherapy a owl:Class ;
+    rdfs:label "Pharmacotherapy"@en ;
+    rdfs:subClassOf brh:Treatment ;
+    rdfs:subClassOf rdfs:Resource .
+
+# Extra helper classes for reasoning/classification
+brh:NeurodegenerativeDisease a owl:Class ;
+    rdfs:label "Neurodegenerative Disease"@en ;
+    rdfs:subClassOf brh:BrainDisease .
+
+brh:AtRiskPatient a owl:Class ;
+    rdfs:label "At-risk patient"@en ;
+    rdfs:comment "Patients with Mild Cognitive Impairment (MCI)."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            brh:Patient
+            [ a owl:Restriction ;
+              owl:onProperty brh:hasBrainDisease ;
+              owl:hasValue BIRNLEX:2061
+            ]
+        )
+    ] .
+
+brh:NeurodegenerativePatient a owl:Class ;
+    rdfs:label "Neurodegenerative patient"@en ;
+    rdfs:comment "Patients with a neurodegenerative disease (e.g., AD, PD)."@en ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:intersectionOf (
+            brh:Patient
+            [ a owl:Restriction ;
+              owl:onProperty brh:hasBrainDisease ;
+              owl:someValuesFrom brh:NeurodegenerativeDisease
+            ]
+        )
+    ] .
+
+# --- NIF Disease Classes reused (kept as schema-level classes) ---
+BIRNLEX:2061 a owl:Class ;
+    rdfs:label "Mild cognitive impairment"^^xsd:string ;
+    skos:prefLabel "Mild cognitive impairment"^^xsd:string ;
+    NIFRID:synonym "MCI"^^xsd:string, "mild cognitive impairment"^^xsd:string ;
+    NIFRID:abbrev "MCI"^^xsd:string ;
+    rdfs:subClassOf BIRNLEX:2054, brh:BrainDisease ;
+    owl:disjointWith BIRNLEX:2071 ;
+    NIFRID:birnlexDefinition "An impairment in cognition, specifically memory performance, that is frequently associated with aging and, in some cases, pre-clinical Alzheimer's disease."^^xsd:string ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty brh:hasAffectedRegion ;
+        owl:hasValue brh:Hippocampus
+    ] .
+
+BIRNLEX:2092 a owl:Class, brh:NeurodegenerativeDisease ;
+    rdfs:label "Alzheimers disease"^^xsd:string ;
+    skos:prefLabel "Alzheimers disease"^^xsd:string ;
+    NIFRID:synonym "Alzheimer Dementia"^^xsd:string,
+        "Alzheimer disease"^^xsd:string,
+        "Alzheimer Senile Dementia"^^xsd:string,
+        "Alzheimer Type Dementia"^^xsd:string,
+        "Alzheimer Type Senile Dementia"^^xsd:string,
+        "Alzheimer's"^^xsd:string,
+        "Alzheimer's Dementia"^^xsd:string,
+        "Alzheimer's disease"^^xsd:string,
+        "Alzheimers"^^xsd:string ;
+    NIFRID:abbrev "AD"^^xsd:string ;
+    rdfs:subClassOf BIRNLEX:12696, brh:BrainDisease, brh:NeurodegenerativeDisease ;
+    NIFRID:birnlexDefinition "A neurodegenerative disease resulting in the insidious onset of dementia."^^xsd:string ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty brh:hasAffectedRegion ;
+        owl:hasValue brh:Hippocampus
+    ] .
+
+BIRNLEX:2098 a owl:Class, brh:NeurodegenerativeDisease ;
+    rdfs:label "Parkinsons disease"^^xsd:string ;
+    skos:prefLabel "Parkinsons disease"^^xsd:string ;
+    NIFRID:synonym "Idiopathic PD"^^xsd:string,
+        "Paralysis Agitans"^^xsd:string,
+        "Parkinson disease"^^xsd:string,
+        "Parkinson syndrome"^^xsd:string,
+        "Parkinson's"^^xsd:string,
+        "Parkinson's disease"^^xsd:string,
+        "Parkinson's syndrome"^^xsd:string,
+        "Parkinsonian disorder"^^xsd:string,
+        "Parkinsons"^^xsd:string ;
+    NIFRID:abbrev "PD"^^xsd:string ;
+    rdfs:subClassOf BIRNLEX:2086, brh:BrainDisease, brh:NeurodegenerativeDisease ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty brh:hasAffectedRegion ;
+        owl:hasValue brh:CorpusCallosum
+    ] .
+
+NLX:143898 a owl:Class ;
+    rdfs:label "Traumatic brain injury"^^xsd:string ;
+    NIFRID:synonym "intracranial injury"^^xsd:string, "TBI"^^xsd:string, "tbi"^^xsd:string ;
+    NIFRID:abbrev "TBI"^^xsd:string ;
+    dc:description "Traumatic brain injury (TBI), also known as intracranial injury, occurs when an external force traumatically injures the brain."^^xsd:string ;
+    rdfs:subClassOf BIRNLEX:12667, brh:BrainDisease .
+
+BIRNLEX:12783 a owl:Class ;
+    rdfs:label "Cerebrovascular Accident"^^xsd:string ;
+    skos:prefLabel "Cerebrovascular Accident"^^xsd:string ;
+    NIFRID:synonym "Apoplexy"^^xsd:string,
+        "Cerebral Stroke"^^xsd:string,
+        "Cerebrovascular Apoplexya"^^xsd:string,
+        "Cerebrovascular Stroke"^^xsd:string,
+        "Stroke"^^xsd:string ;
+    NIFRID:abbrev "CVA"^^xsd:string ;
+    skos:definition "A sudden, nonconvulsive loss of neurologic function due to an ischemic or hemorrhagic intracranial vascular event."^^xsd:string ;
+    rdfs:subClassOf BIRNLEX:12780, brh:BrainDisease ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty brh:hasAffectedRegion ;
+        owl:hasValue brh:TemporalLobe
+    ] .
+
+brh:MRIScanner a owl:Class ;
+    rdfs:label "MRI Scanner"^^xsd:string ;
+    rdfs:subClassOf rdfs:Resource .
+
+# --- Brain Region Instances ---
+brh:Hippocampus a brh:BrainRegion ;
+    rdfs:label "Hippocampus"@en ;
+    NIFRID:synonym "hippocampus"^^xsd:string, "hippocampal"^^xsd:string .
+
+brh:CorpusCallosum a brh:BrainRegion ;
+    rdfs:label "Corpus Callosum"@en ;
+    NIFRID:synonym "corpus callosum"^^xsd:string .
+
+brh:TemporalLobe a brh:BrainRegion ;
+    rdfs:label "Temporal Lobe"@en ;
+    NIFRID:synonym "temporal lobe"^^xsd:string, "temporal"^^xsd:string .
+
+brh:FrontalLobe a brh:BrainRegion ;
+    rdfs:label "Frontal Lobe"@en ;
+    NIFRID:synonym "frontal lobe"^^xsd:string, "frontal"^^xsd:string .
+
+brh:ParietalLobe a brh:BrainRegion ;
+    rdfs:label "Parietal Lobe"@en ;
+    NIFRID:synonym "parietal lobe"^^xsd:string, "parietal"^^xsd:string .
+
+brh:OccipitalLobe a brh:BrainRegion ;
+    rdfs:label "Occipital Lobe"@en ;
+    NIFRID:synonym "occipital lobe"^^xsd:string, "occipital"^^xsd:string .
+
+brh:Cerebellum a brh:BrainRegion ;
+    rdfs:label "Cerebellum"@en ;
+    NIFRID:synonym "cerebellum"^^xsd:string, "cerebellar"^^xsd:string .
+
+brh:Amygdala a brh:BrainRegion ;
+    rdfs:label "Amygdala"@en ;
+    NIFRID:synonym "amygdala"^^xsd:string .
+
+brh:SubstantiaNigra a brh:BrainRegion ;
+    rdfs:label "Substantia Nigra"@en ;
+    NIFRID:synonym "substantia nigra"^^xsd:string .
+
+brh:BasalGanglia a brh:BrainRegion ;
+    rdfs:label "Basal Ganglia"@en ;
+    NIFRID:synonym "basal ganglia"^^xsd:string .
+
+brh:Thalamus a brh:BrainRegion ;
+    rdfs:label "Thalamus"@en ;
+    NIFRID:synonym "thalamus"^^xsd:string, "thalamic"^^xsd:string .
+
+brh:Brainstem a brh:BrainRegion ;
+    rdfs:label "Brainstem"@en ;
+    NIFRID:synonym "brainstem"^^xsd:string, "brain stem"^^xsd:string .
+
+brh:WhiteMatter a brh:BrainRegion ;
+    rdfs:label "White Matter"@en ;
+    NIFRID:synonym "white matter"^^xsd:string, "periventricular white matter"^^xsd:string .
+
+# --- Cognitive Domain Instances ---
+brh:domain_memory a brh:CognitiveDomain ;
+    rdfs:label "Memory"@en ;
+    NIFRID:synonym "memory"^^xsd:string, "episodic memory"^^xsd:string, "working memory"^^xsd:string .
+
+brh:domain_attention a brh:CognitiveDomain ;
+    rdfs:label "Attention"@en ;
+    NIFRID:synonym "attention"^^xsd:string, "sustained attention"^^xsd:string .
+
+brh:domain_executive_function a brh:CognitiveDomain ;
+    rdfs:label "Executive Function"@en ;
+    NIFRID:synonym "executive function"^^xsd:string, "executive"^^xsd:string .
+
+brh:domain_language a brh:CognitiveDomain ;
+    rdfs:label "Language"@en ;
+    NIFRID:synonym "language"^^xsd:string, "verbal fluency"^^xsd:string .
+
+brh:domain_visuospatial a brh:CognitiveDomain ;
+    rdfs:label "Visuospatial"@en ;
+    NIFRID:synonym "visuospatial"^^xsd:string, "visuo-spatial"^^xsd:string, "spatial"^^xsd:string .
+
+brh:domain_processing_speed a brh:CognitiveDomain ;
+    rdfs:label "Processing Speed"@en ;
+    NIFRID:synonym "processing speed"^^xsd:string .
+
+# --- Risk Level Instances ---
+brh:risk_low a brh:RiskLevel ;
+    rdfs:label "Low Risk"@en .
+
+brh:risk_moderate a brh:RiskLevel ;
+    rdfs:label "Moderate Risk"@en .
+
+brh:risk_high a brh:RiskLevel ;
+    rdfs:label "High Risk"@en .
+
+# --- Object Properties (with OWL semantics) ---
+brh:hasBrainDisease a owl:ObjectProperty ;
+    rdfs:label "has brain disease"@en ;
+    rdfs:domain brh:Patient ;
+    rdfs:range brh:BrainDisease .
+
+brh:usesEquipment a owl:ObjectProperty ;
+    rdfs:label "uses equipment"@en ;
+    rdfs:domain brh:ImagingStudy ;
+    rdfs:range brh:MRIScanner .
+
+brh:testResults a owl:ObjectProperty ;
+    rdfs:label "brain test results"@en ;
+    rdfs:domain brh:Patient ;
+    rdfs:range brh:BrainHealthTest .
+
+brh:assessesRegion a owl:ObjectProperty ;
+    rdfs:label "assesses region"@en ;
+    rdfs:comment "Links a test/imaging study to the brain region it evaluates."@en ;
+    rdfs:domain brh:BrainHealthTest ;
+    rdfs:range brh:BrainRegion .
+
+brh:measuresDomain a owl:ObjectProperty ;
+    rdfs:label "measures domain"@en ;
+    rdfs:comment "Links a brain health test to the cognitive domain it evaluates."@en ;
+    rdfs:domain brh:BrainHealthTest ;
+    rdfs:range brh:CognitiveDomain .
+
+brh:hasBiomarker a owl:ObjectProperty ;
+    rdfs:label "has biomarker"@en ;
+    rdfs:comment "Links a patient, assessment, or disease context to a relevant biomarker."@en ;
+    rdfs:range brh:Biomarker .
+
+brh:performedBy a owl:ObjectProperty ;
+    rdfs:label "performed by"@en ;
+    rdfs:comment "Links a test or imaging study to the clinician who performed it."@en ;
+    rdfs:domain brh:BrainHealthTest ;
+    rdfs:range brh:Clinician .
+
+brh:hasSymptom a owl:ObjectProperty ;
+    rdfs:label "has symptom"@en ;
+    rdfs:comment "Links a patient to observed or reported symptoms."@en ;
+    rdfs:domain brh:Patient ;
+    rdfs:range brh:Symptom .
+
+brh:hasAffectedRegion a owl:ObjectProperty ;
+    rdfs:label "has affected region"@en ;
+    rdfs:comment "Used for disease->region statements and inferred patient->region statements via property chain."@en ;
+    rdfs:range brh:BrainRegion ;
+    owl:propertyChainAxiom ( brh:hasBrainDisease brh:hasAffectedRegion ) .
+
+# --- NIF partonomy properties (needed for traversal/chain reasoning) ---
+NIFRID:has_proper_part a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "has proper part"@en ;
+    owl:inverseOf NIFRID:proper_part_of .
+
+NIFRID:proper_part_of a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "proper part of"@en ;
+    owl:inverseOf NIFRID:has_proper_part .
+
+# --- Property chains (reasoning enablement) ---
+brh:assessesRegion owl:propertyChainAxiom ( brh:assessesRegion NIFRID:has_proper_part ) .
+
+# --- Data Properties ---
+brh:imagingModality a owl:DatatypeProperty ;
+    rdfs:label "imaging modality"@en ;
+    rdfs:domain brh:ImagingStudy ;
+    rdfs:range xsd:string .
+
+brh:testScore a owl:DatatypeProperty ;
+    rdfs:label "test score"@en ;
+    rdfs:domain brh:BrainHealthTest ;
+    rdfs:range xsd:decimal .
+
+brh:normalRangeMin a owl:DatatypeProperty ;
+    rdfs:label "normal range min"@en ;
+    rdfs:domain brh:BrainHealthTest ;
+    rdfs:range xsd:decimal .
+
+brh:normalRangeMax a owl:DatatypeProperty ;
+    rdfs:label "normal range max"@en ;
+    rdfs:domain brh:BrainHealthTest ;
+    rdfs:range xsd:decimal .
+
+brh:finding a owl:DatatypeProperty ;
+    rdfs:label "finding"@en ;
+    rdfs:domain brh:ImagingStudy ;
+    rdfs:range rdf:langString .
+
+brh:patientAge a owl:DatatypeProperty ;
+    rdfs:label "patient age"@en ;
+    rdfs:domain brh:Patient ;
+    rdfs:range xsd:integer .
+
+brh:assessmentDate a owl:DatatypeProperty ;
+    rdfs:label "assessment date"@en ;
+    rdfs:domain brh:BrainHealthTest ;
+    rdfs:range xsd:date .
+
+brh:signalToNoiseRatio a owl:DatatypeProperty ;
+    rdfs:label "Signal to noise ratio"@en ;
+    rdfs:domain brh:MRIScanner ;
+    rdfs:range xsd:float .

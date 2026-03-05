@@ -1,0 +1,15 @@
+HISTORY:
+Ms. Margaret Thompson, an 81-year-old female with known mild cognitive impairment (MCI) diagnosed 18 months ago, presented for annual cognitive reassessment. She reports worsening word-finding difficulties and increased reliance on memory aids. She lives alone and manages her own medications. Amyloid PET scan performed 2 years ago was positive for amyloid-beta deposition.
+
+COGNITIVE TESTING:
+MoCA administered by Dr. Anna Kozlov on January 22, 2024: score 22/30 (down from 25/30 last year). Deficit pattern: language (-3), delayed recall (-4), attention (-1). CDR (Clinical Dementia Rating) global score: 0.5 (questionable dementia).
+
+ASSESSMENT:
+Progressive MCI with amyloid biomarker positivity. Pattern consistent with pre-clinical Alzheimer's disease trajectory. Risk stratification: HIGH for conversion to dementia within 2 years.
+
+PLAN:
+1. Continue rivastigmine patch 4.6 mg/24hr (initiated last year).
+2. Enroll in lifestyle intervention program (Mediterranean diet, aerobic exercise).
+3. Social worker referral for home safety assessment.
+4. Repeat amyloid-beta CSF biomarker panel in 12 months.
+5. Consider lecanemab clinical trial eligibility (MMSE ≥ 22 required).

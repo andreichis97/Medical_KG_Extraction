@@ -1,0 +1,115 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix brh:  <http://example.org/brain-health#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+brh:PatientShape a sh:NodeShape ;
+    sh:targetClass brh:Patient ;
+    sh:property [
+        sh:path brh:patientAge ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 120 ;
+        sh:message "patientAge must be an integer between 0 and 120."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:hasBrainDisease ;
+        sh:class brh:BrainDisease ;
+        sh:message "hasBrainDisease must link to a BrainDisease instance."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:hasSymptom ;
+        sh:class brh:Symptom ;
+        sh:message "hasSymptom must link to a Symptom instance."@en ;
+    ] .
+
+brh:CognitiveTestShape a sh:NodeShape ;
+    sh:targetClass brh:CognitiveTest ;
+    sh:property [
+        sh:path brh:testScore ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+        sh:message "testScore must be a single decimal value."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:assessmentDate ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+        sh:message "assessmentDate must be a single xsd:date value."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:normalRangeMin ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+        sh:message "normalRangeMin must be a single decimal value."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:normalRangeMax ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+        sh:message "normalRangeMax must be a single decimal value."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:assessesRegion ;
+        sh:class brh:BrainRegion ;
+        sh:message "assessesRegion must link to a BrainRegion."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:measuresDomain ;
+        sh:class brh:CognitiveDomain ;
+        sh:message "measuresDomain must link to a CognitiveDomain."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:performedBy ;
+        sh:class brh:Clinician ;
+        sh:message "performedBy must link to a Clinician."@en ;
+    ] .
+
+brh:ImagingStudyShape a sh:NodeShape ;
+    sh:targetClass brh:ImagingStudy ;
+    sh:property [
+        sh:path brh:imagingModality ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+        sh:message "imagingModality must be a single string value."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:assessmentDate ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+        sh:message "assessmentDate must be a single xsd:date value."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:assessesRegion ;
+        sh:class brh:BrainRegion ;
+        sh:message "assessesRegion must link to a BrainRegion."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:finding ;
+        sh:datatype rdf:langString ;
+        sh:message "finding must be a language-tagged string."@en ;
+    ] ;
+    sh:property [
+        sh:path brh:usesEquipment ;
+        sh:class brh:MRIScanner ;
+        sh:message "usesEquipment must link to an MRIScanner."@en ;
+    ] .
+
+brh:MRIScannerShape a sh:NodeShape ;
+    sh:targetClass brh:MRIScanner ;
+    sh:property [
+        sh:path brh:signalToNoiseRatio ;
+        sh:datatype xsd:float ;
+        sh:maxCount 1 ;
+        sh:message "signalToNoiseRatio must be a single float value."@en ;
+    ] .
+
+brh:BrainHealthTestShape a sh:NodeShape ;
+    sh:targetClass brh:BrainHealthTest ;
+    sh:property [
+        sh:path brh:performedBy ;
+        sh:class brh:Clinician ;
+        sh:message "performedBy must link to a Clinician."@en ;
+    ] .

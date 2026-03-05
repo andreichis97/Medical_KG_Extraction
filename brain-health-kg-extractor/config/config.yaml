@@ -1,0 +1,23 @@
+azure_openai:
+  endpoint: "https://<your-resource>.openai.azure.com/"
+  api_version: "2024-12-01-preview"
+  extraction_model: "gpt-4o"           # deployment name for entity/relation extraction
+  disambiguation_model: "gpt-4o-mini"  # deployment name for entity linking (Tier 3)
+  # API key loaded from AZURE_OPENAI_API_KEY env var
+
+ontology:
+  tbox_path: "ontology/brain_health_tbox.ttl"
+  shacl_path: "ontology/shacl_shapes.ttl"
+  base_namespace: "http://example.org/brain-health#"
+
+extraction:
+  max_chunk_tokens: 800
+  chunk_overlap_tokens: 200
+  entity_confidence_threshold: 0.3     # below this, discard
+  relation_confidence_threshold: 0.4
+  fuzzy_match_threshold: 0.85
+
+output:
+  default_dir: "output/"
+  include_gaps: true
+  include_provenance: true             # adds rdfs:comment with source text snippet

@@ -1,0 +1,10 @@
+openai>=1.30.0
+rdflib>=7.0.0
+pyshacl>=0.26.0
+pydantic>=2.7.0
+scispacy>=0.5.4
+spacy>=3.7.0
+pyyaml>=6.0
+chardet>=5.2.0
+rapidfuzz>=3.9.0
+click>=8.1.0
